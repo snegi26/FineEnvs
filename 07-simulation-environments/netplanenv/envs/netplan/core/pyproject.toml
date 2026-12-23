@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netplan-core"
+version = "0.1.0"
+description = "Deterministic North Atlantic (US–Canada–Europe) regular-operations network planning and forward simulation engine"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["netplan_core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

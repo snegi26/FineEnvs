@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netplan-agentenv"
+version = "0.1.0"
+description = "AgentEnv environment server, A2A desk agent, task step builder, verifier, and rollout CLI for NetPlanEnv (US–Canada–Europe regular operations network planning)"
+requires-python = ">=3.11.4"
+dependencies = [
+    "netplan-core",
+    "agentenv-framework==0.9.1323",
+    "agentenv-framework-protocol==0.1.338",
+    "fastmcp==3.4.8",
+    "mcp==1.30.0",
+    "pydantic==2.13.5",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "anyio>=4.5",
+    "uvicorn>=0.30",
+    "starlette>=0.40",
+    "anthropic==1.11.0",
+    "openai==2.54.0",
+]
+
+[tool.uv.sources]
+netplan-core = { path = "../core", editable = true }
+
+[tool.setuptools.packages.find]
+include = ["netplan_agentenv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
