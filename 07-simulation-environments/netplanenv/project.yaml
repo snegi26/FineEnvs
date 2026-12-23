@@ -1,0 +1,15 @@
+# Project manifest for NetPlanEnv (North Atlantic regular operations & future network planning).
+name: netplanenv
+title: "NetPlanEnv: US–Canada–Europe regular operations and future network planning"
+tagline: "Design, forward-simulate, and refine a North Atlantic airline's future weekly network plan across US, Canadian, and European hubs under curfews, slots, maintenance, and crew rules."
+order: 7.3
+status: stable
+envs:
+  - name: netplan
+    summary: "A deterministic regular-operations planning and forward-simulation environment for a carrier servicing the US, Canada, and Europe across 14 airports and 4 fleet families (B789, A333, A321XLR, A223). Supports multi-desk (Network & Commercial + Ops, Fleet & Crew) and single-agent modes over 4 pre-lock planning cycles (T-12w to T-2w), graded on held-out simulated operating weeks."
+    backend: python-offline
+    tools: 14
+    frameworks:
+      agentenv:
+        transport: http-mcp
+        verified: true
